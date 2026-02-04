@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mari ✨</title>
+    <style>
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            color: #444; 
+            text-align: center; 
+            overflow: hidden;
+        } 
+
+        #envelope-container {
+            cursor: pointer;
+            padding: 20px;
+        }
+        .envelope-icon { font-size: 80px; display: block; }
+        .instruction { color: #d63384; font-weight: bold; margin-top: 15px; animation: pulse 1.5s infinite; }
+
+        .card { 
+            display: none;
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 30px; 
+            border-radius: 25px; 
+            max-width: 320px; 
+            width: 85%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 2px solid #fff;
+        } 
+
+        h1 { color: #d63384; font-size: 1.6em; margin-bottom: 10px; }
+        .heart-main { font-size: 3em; animation: beat 1.2s infinite; display: inline-block; }
+
+        p { line-height: 1.5; font-size: 1.05em; margin: 10px 0; }
+
+        .btn-joke {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        #secret-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(214, 51, 132, 0.1);
+            border-radius: 15px;
+            color: #d63384;
+            font-weight: bold;
+            font-style: italic;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .floating-heart {
+            position: absolute;
+            color: #ff758c;
+            pointer-events: none;
+            animation: moveUp 2s linear forwards;
+            z-index: 100;
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="envelope-container" onclick="openLetter()">
+        <div class="envelope-icon">📩</div>
+        <div class="instruction">Mari, un mensaje para ti...</div>
+    </div>
+
+    <div class="card" id="mainCard">
+        <h1>¡Feliz 14! ❤️</h1>
+        <div class="heart-main">💖</div>
+        
+        <p>Mari, me gustas un montón y amo estar contigo, aunque sea un ratito.</p>
+        <p>Gracias por dejarme tratarte y por compartir tu tiempo conmigo.</p>
+        
+        <button class="btn-joke" id="jokeBtn" onclick="showSecret()">Oprime aquí si eres orgullosa</button>
+        
+        <div id="secret-msg">
+            "Ya sé que a veces me mandas a la chingada cuando te enojas machín, pero yo te quiero así, con todo y tus enojos. ¡Tu orgullo me enamora más!"
+        </div>
+
+        <footer style="margin-top:25px; font-size: 0.8em; color: #888; font-style: normal;">De: Omar</footer>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('envelope-container').style.display = 'none';
+            document.getElementById('mainCard').style.display = 'block';
+        }
+
+        function showSecret() {
+            document.getElementById('secret-msg').style.display = 'block';
+            document.getElementById('jokeBtn').style.display = 'none';
+            
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.innerHTML = '❤️';
+                    h.className = 'floating-heart';
+                    h.style.left = (Math.random() * 80 + 10) + '%';
+                    h.style.top = (Math.random() * 50 + 20) + '%';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 2000);
+                }, i * 150);
+            }
+        }
+    </script>
+</body>
+</html>
